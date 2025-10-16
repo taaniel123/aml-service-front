@@ -63,18 +63,17 @@ describe('SanctionService', () => {
     expect(newId).toBe(42);
   });
 
-  it('update should PUT name and return updated entity', () => {
-    const updated: SanctionedPerson = { id: 7, name: 'Delta' };
-    let result: SanctionedPerson | undefined;
+  it('update should PUT id and name and complete', () => {
+    let completed = false;
 
-    service.update(7, 'Delta').subscribe(r => result = r);
+    service.update(7, 'Delta').subscribe(() => completed = true);
 
     const req = http.expectOne(`${baseUrl}/7`);
     expect(req.request.method).toBe('PUT');
-    expect(req.request.body).toEqual({ name: 'Delta' });
-    req.flush(updated);
+    expect(req.request.body).toEqual({ id: 7, name: 'Delta' });
+    req.flush(null);
 
-    expect(result).toEqual(updated);
+    expect(completed).toBeTrue();
   });
 
   it('delete should send DELETE', () => {
